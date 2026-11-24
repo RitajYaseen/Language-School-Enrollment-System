@@ -25,3 +25,8 @@ struct Action {
     int oldClassID;
     int newClassID;
 };
+
+struct Enrollment {
+    int learnerID;
+    int classID;
+};
