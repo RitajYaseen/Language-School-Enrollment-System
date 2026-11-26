@@ -1,0 +1,16 @@
+#pragma once
+#include "DataModels.h"
+
+bool enrollLearner(int learnerID, int classID);
+
+bool cancelEnrollment(int learnerID, int classID);
+
+bool transferLearner(int learnerID, int newClassID);
+
+bool processWaitingList(int classID);
+
+bool isEnrolled(int learnerID, int classID);
+
+void viewWaitingList(int classID);
+
+void displayEnrollments();
