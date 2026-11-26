@@ -24,6 +24,7 @@ void displayMenu() {
     cout << "14. View Registration History\n";
     cout << "15. Sort Learners by Name\n";
     cout << "16. Sort Learners by ID\n";
+    cout << "17. Display All Enrollments\n";
     cout << "0.  Exit\n";
 
     cout << "========================================\n";
@@ -50,6 +51,9 @@ int main() {
         if (choice == 0) {
             cout << "Thank you for using our system!\n";
             break;
+        }
+        else if (choice == 17) {
+            displayEnrollments();
         }
         else if (choice >= 1 && choice <= 16) {
             cout << "Feature under development.\n";

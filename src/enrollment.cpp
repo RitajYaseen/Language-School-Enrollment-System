@@ -105,3 +105,28 @@ void testEnrollment() {
 
     displayEnrollments();
 }
+
+static int countLearnerEnrollments(int learnerID) {
+    int count = 0;
+
+    for (int i = 0; i < enrollmentCount; i++) {
+        if (enrollments[i].learnerID == learnerID) {
+            count++;
+        }
+    }
+
+    return count;
+}
+bool hasActiveEnrollments(int learnerID) {
+    return countLearnerEnrollments(learnerID) > 0;
+}
+
+bool hasClassEnrollments(int classID) {
+    for (int i = 0; i < enrollmentCount; i++) {
+        if (enrollments[i].classID == classID) {
+            return true;
+        }
+    }
+
+    return false;
+}
