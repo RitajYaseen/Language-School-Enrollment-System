@@ -48,18 +48,37 @@ int main() {
             continue;
         }
 
-        if (choice == 0) {
+        switch (choice) {
+        case 0:
             cout << "Thank you for using our system!\n";
-            break;
-        }
-        else if (choice == 17) {
-            displayEnrollments();
-        }
-        else if (choice >= 1 && choice <= 16) {
+            return 0;
+
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+        case 14:
+        case 15:
+        case 16:
             cout << "Feature under development.\n";
-        }
-        else {
+            break;
+
+        case 17:
+            displayEnrollments();
+            break;
+
+        default:
             cout << "Invalid choice. Try again.\n";
+            break;
         }
 
     } while (true);
