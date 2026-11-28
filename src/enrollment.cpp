@@ -130,3 +130,15 @@ bool hasClassEnrollments(int classID) {
 
     return false;
 }
+
+static int countClassEnrollments(int classID) {
+    int count = 0;
+
+    for (int i = 0; i < enrollmentCount; i++) {
+        if (enrollments[i].classID == classID) {
+            count++;
+        }
+    }
+
+    return count;
+}
