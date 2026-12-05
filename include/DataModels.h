@@ -22,8 +22,8 @@ struct LanguageClass {
 struct Action {
     int learnerID;
     string actionType;
-    int oldClassID;
-    int newClassID;
+    int oldClassID;   
+    int newClassID;  
 };
 
 struct Enrollment {
