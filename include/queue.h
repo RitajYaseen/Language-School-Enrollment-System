@@ -15,15 +15,12 @@ public:
     WaitingQueue();
     ~WaitingQueue();
 
-    WaitingQueue(const WaitingQueue&) = delete;
-    WaitingQueue& operator=(const WaitingQueue&) = delete;
-
     void enqueue(int learnerID);
-    bool dequeue(int& learnerID);
-    bool front(int& learnerID) const;
-    bool isEmpty() const;
-    int size() const;
-    bool contains(int learnerID) const;
-    bool removeByID(int learnerID);
-    void displayQueue() const;
+    bool dequeue(int& learnerID);   
+    bool front(int& learnerID);     
+    bool isEmpty();
+    int size();
+    bool contains(int learnerID);   
+    bool removeByID(int learnerID); 
+    void displayQueue();
 };
