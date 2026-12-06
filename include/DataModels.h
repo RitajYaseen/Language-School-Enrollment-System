@@ -9,7 +9,6 @@ struct Learner {
     int age;
     string phone;
 };
-
 struct LanguageClass {
     int classID;
     string language;
@@ -18,14 +17,12 @@ struct LanguageClass {
     int capacity;
     int enrolledCount;
 };
-
 struct Action {
     int learnerID;
     string actionType;
-    int oldClassID;   
-    int newClassID;  
+    int oldClassID;
+    int newClassID;
 };
-
 struct Enrollment {
     int learnerID;
     int classID;

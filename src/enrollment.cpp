@@ -142,3 +142,4 @@ static int countClassEnrollments(int classID) {
 
     return count;
 }
+        
