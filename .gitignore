@@ -67,6 +67,9 @@ vcpkg_installed/
 Testing/
 .cache/
 
+# Visual Studio and CMake generated files
 .vs/
 out/
 build/
+CMakeUserPresets.json
+CMakeSettings.json
