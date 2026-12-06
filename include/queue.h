@@ -6,15 +6,12 @@ private:
         int learnerID;
         Node* next;
     };
-
     Node* frontNode;
     Node* rearNode;
     int count;
-
 public:
     WaitingQueue();
     ~WaitingQueue();
-
     void enqueue(int learnerID);
     bool dequeue(int& learnerID);   
     bool front(int& learnerID);     

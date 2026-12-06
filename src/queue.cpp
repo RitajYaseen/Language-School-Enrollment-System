@@ -35,7 +35,6 @@ bool WaitingQueue::dequeue(int& learnerID) {
     count--;
     return true;
 }
-
 bool WaitingQueue::front(int& learnerID) {
     if (isEmpty())
         return false;
@@ -43,15 +42,12 @@ bool WaitingQueue::front(int& learnerID) {
     learnerID = frontNode->learnerID;
     return true;
 }
-
 bool WaitingQueue::isEmpty() {
     return frontNode == NULL;
 }
-
 int WaitingQueue::size() {
     return count;
 }
-
 bool WaitingQueue::contains(int learnerID) {
     Node* current = frontNode;
     while (current != NULL) {
@@ -61,7 +57,6 @@ bool WaitingQueue::contains(int learnerID) {
     }
     return false;
 }
-
 bool WaitingQueue::removeByID(int learnerID) {
     Node* current = frontNode;
     Node* previous = NULL;
@@ -70,15 +65,12 @@ bool WaitingQueue::removeByID(int learnerID) {
         previous = current;
         current = current->next;
     }
-
     if (current == NULL)
         return false;
-
     if (previous == NULL)
         frontNode = current->next;
     else
         previous->next = current->next;
-
     if (current == rearNode)
         rearNode = previous;
 
@@ -86,17 +78,15 @@ bool WaitingQueue::removeByID(int learnerID) {
     count--;
     return true;
 }
-
 void WaitingQueue::displayQueue() {
     if (isEmpty()) {
-        cout << "The waiting list is empty." << endl;
+        cout << "the waiting list is empty" << endl;
         return;
     }
-
     Node* current = frontNode;
     int position = 1;
     while (current != NULL) {
-        cout << position << ". Learner ID: " << current->learnerID << endl;
+        cout << position << "learner ID :" << current->learnerID << endl;
         current = current->next;
         position++;
     }
