@@ -25,7 +25,7 @@ void displayLearnersByName(LearnerBST& tree) {
 
     for (int i = 0; i < n; i++) {
         cout << arr[i].name << " id : " << arr[i].id
-            << " age: " << arr[i].age << " phone : " << arr[i].phone << endl;
+            << " age: " << arr[i].age << " Phone  :  " << arr[i].phone << endl;
     }
     delete[] arr;
 }
