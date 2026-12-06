@@ -104,9 +104,9 @@ void ClassList::display() {
     while (current != NULL) {
         LanguageClass c = current->data;
         cout << "class " << c.classID << " | " << c.language << " | " << c.level
-            << " | instructor: " << c.instructor
-            << " | seats : " << c.enrolledCount << "/" << c.capacity
-            << " | waiting : " << current->waitingList.size() << endl;
+            << "instructor: " << c.instructor
+            << "seats : " << c.enrolledCount << "/" << c.capacity
+            << "waiting : " << current->waitingList.size() << endl;
         current = current->next;
     }
     cout << "total classes: " << count << endl;
