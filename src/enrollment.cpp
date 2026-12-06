@@ -1,144 +1,198 @@
 #include <iostream>
+#include <cstddef>
 #include "enrollment.h"
-
+#include "SystemData.h"
 using namespace std;
 
-const int MAX_ENROLLMENTS = 1000;
+static void saveAction(int learnerID, string type, int oldClassID, int newClassID) {
+    Action action;
+    action.learnerID = learnerID;
+    action.actionType = type;
+    action.oldClassID = oldClassID;
+    action.newClassID = newClassID;
+    history.push(action);
+}
+static bool addSeat(int learnerID, int classID) {
+    LanguageClass* c = classes.search(classID);
+    if (c == NULL || c->enrolledCount >= c->capacity)
+        return false;
+    if (!enrollments.insert(learnerID, classID))
+        return false;
+    c->enrolledCount++;
+    return true;
+}
+static bool freeSeat(int learnerID, int classID) {
+    LanguageClass* c = classes.search(classID);
+    if (c == NULL || !enrollments.remove(learnerID, classID))
+        return false;
+    c->enrolledCount--;
+    return true;
+}
+static void returnToFront(WaitingQueue* queue, int learnerID) {
+    int others = queue->size();
+    queue->enqueue(learnerID);
+    for (int i = 0; i < others; i++) {
+        int id;
+        queue->dequeue(id);
+        queue->enqueue(id);
+    }
+}
 
-static Enrollment enrollments[MAX_ENROLLMENTS];
-static int enrollmentCount = 0;
+bool enrollLearner(int learnerID, int classID) {
+    if (learners.search(learnerID) == NULL) {
+        cout << "learner aint found" << endl;
+        return false;
+    }
+    LanguageClass* c = classes.search(classID);
+    if (c == NULL) {
+        cout << "class not found" << endl;
+        return false;
+    }
+    if (isEnrolled(learnerID, classID)) {
+        cout << "learner is already enrolled in this class" << endl;
+        return false;
+    }
+    WaitingQueue* queue = classes.getWaitingList(classID);
+    if (queue->contains(learnerID)) {
+        cout << "learner is already on the waiting list" << endl;
+        return false;
+    }
+    if (queue->isEmpty() && addSeat(learnerID, classID)) {
+        saveAction(learnerID, "ENROLL", -1, classID);
+        cout << "enrolled successfullyy" << endl;
+    } else {
+        queue->enqueue(learnerID);
+        saveAction(learnerID, "WAITLIST", -1, classID);
+        cout << "no seat available now so youre Added to the waiting list" << endl;
+    }
+    return true;
+}
 
-bool isEnrolled(int learnerID, int classID) {
-    for (int i = 0; i < enrollmentCount; i++) {
-        if (enrollments[i].learnerID == learnerID &&
-            enrollments[i].classID == classID) {
-            return true;
+bool cancelEnrollment(int learnerID, int classID) {
+    if (freeSeat(learnerID, classID)) {
+        saveAction(learnerID, "CANCEL", classID, -1);
+        cout << "enrollment cancelled" << endl;
+        return true;
+    }
+    WaitingQueue* queue = classes.getWaitingList(classID);
+    if (queue != NULL && queue->removeByID(learnerID)) {
+        saveAction(learnerID, "LEAVEWAIT", classID, -1);
+        cout << "removed from the waiting list" << endl;
+        return true;
+    }
+    cout << "no enrollment or waiting request found" << endl;
+    return false;
+}
+bool transferLearner(int learnerID, int oldClassID, int newClassID) {
+    if (!isEnrolled(learnerID, oldClassID)) {
+        cout << "learner is not enrolled in the old class" << endl;
+        return false;
+    }
+    LanguageClass* newClass = classes.search(newClassID);
+    if (newClass == NULL) {
+        cout << "new class isnt found" << endl;
+        return false;
+    }
+    if (isEnrolled(learnerID, newClassID)) {
+        cout << "learner is already enrolled in the new class" << endl;
+        return false;
+    }
+    if (newClass->enrolledCount >= newClass->capacity ||
+        !classes.getWaitingList(newClassID)->isEmpty()) {
+        cout << "no seat available in the new class so the transfer got cancelled" << endl;
+        return false;
+    }
+    addSeat(learnerID, newClassID);
+    freeSeat(learnerID, oldClassID);
+    saveAction(learnerID, "TRANSFER", oldClassID, newClassID);
+    cout << "transferred successfully" << endl;
+    return true;
+}
+bool processWaitingList(int classID) {
+    LanguageClass* c = classes.search(classID);
+    if (c == NULL) {
+        cout << "class not found" << endl;
+        return false;
+    }
+    WaitingQueue* queue = classes.getWaitingList(classID);
+    if (queue->isEmpty()) {
+        cout << "the waiting list is empty" << endl;
+        return false;
+    }
+    if (c->enrolledCount >= c->capacity) {
+        cout << "the class is still full" << endl;
+        return false;
+    }
+    int learnerID;
+    queue->dequeue(learnerID);
+    addSeat(learnerID, classID);
+    saveAction(learnerID, "PROMOTE", -1, classID);
+    cout << "learner " << learnerID << " moved from the waiting list to the classs" << endl;
+    return true;
+}
+
+bool undoLastAction() {
+    Action action;
+    if (!history.pop(action)) {
+        cout << "there's nothing to undo" << endl;
+        return false;
+    }
+    bool done = false;
+
+    if (action.actionType == "ENROLL") {
+        done = freeSeat(action.learnerID, action.newClassID);
+    } else if (action.actionType == "WAITLIST") {
+        WaitingQueue* queue = classes.getWaitingList(action.newClassID);
+        done = queue != NULL && queue->removeByID(action.learnerID);
+    }
+    else if (action.actionType == "CANCEL") {
+        done = addSeat(action.learnerID, action.oldClassID);
+    } else if (action.actionType == "LEAVEWAIT") {
+        WaitingQueue* queue = classes.getWaitingList(action.oldClassID);
+        if (queue != NULL) {
+            queue->enqueue(action.learnerID);   // returns to the end of the line
+            done = true;
         }
     }
+    else if (action.actionType == "TRANSFER") {
+        if (addSeat(action.learnerID, action.oldClassID))
+            done = freeSeat(action.learnerID, action.newClassID);
+    }
+    else if (action.actionType == "PROMOTE") {
+        if (freeSeat(action.learnerID, action.newClassID)) {
+            returnToFront(classes.getWaitingList(action.newClassID), action.learnerID);
+            done = true;
+        }
+    }
+    if (done)
+        cout << "unndone : " << action.actionType << " for learner " << action.learnerID << endl;
+    else
+        cout << "cannot undo " << action.actionType << "(no free seat or record changed)" << endl;
 
-    return false;
+    return done;
+}
+
+bool isEnrolled(int learnerID, int classID) {
+    return enrollments.search(learnerID, classID);
+}
+void viewWaitingList(int classID) {
+    WaitingQueue* queue = classes.getWaitingList(classID);
+    if (queue == NULL) {
+        cout << "class not found" << endl;
+        return;
+    }
+    int next;
+    if (queue->front(next))
+        cout << "next in line : learner " << next << "   waiting: " << queue->size() << endl;
+    queue->displayQueue();
 }
 
 void displayEnrollments() {
-    if (enrollmentCount == 0) {
-        cout << "No enrollments found.\n";
-        return;
-    }
-
-    cout << "\n--- Current Enrollments ---\n";
-
-    for (int i = 0; i < enrollmentCount; i++) {
-        cout << "Learner ID: " << enrollments[i].learnerID
-            << " | Class ID: " << enrollments[i].classID
-            << endl;
-    }
-}
-
-static int findEnrollment(int learnerID, int classID) {
-    for (int i = 0; i < enrollmentCount; i++) {
-        if (enrollments[i].learnerID == learnerID &&
-            enrollments[i].classID == classID) {
-            return i;
-        }
-    }
-
-    return -1;
-}
-
-static bool addEnrollmentRecord(int learnerID, int classID) {
-    if (enrollmentCount >= MAX_ENROLLMENTS) {
-        return false;
-    }
-
-    if (isEnrolled(learnerID, classID)) {
-        return false;
-    }
-
-    enrollments[enrollmentCount].learnerID = learnerID;
-    enrollments[enrollmentCount].classID = classID;
-
-    enrollmentCount++;
-
-    return true;
-}
-
-static bool removeEnrollmentRecord(int learnerID, int classID) {
-    int index = findEnrollment(learnerID, classID);
-
-    if (index == -1) {
-        return false;
-    }
-
-    for (int i = index; i < enrollmentCount - 1; i++) {
-        enrollments[i] = enrollments[i + 1];
-    }
-
-    enrollmentCount--;
-
-    return true;
-}
-void testEnrollment() {
-    cout << "\n--- Enrollment Testing ---\n";
-
-    cout << "Test 1 - Add enrollment: "
-        << addEnrollmentRecord(101, 5) << endl;
-
-    cout << "Test 2 - Add another enrollment: "
-        << addEnrollmentRecord(102, 3) << endl;
-
-    cout << "Test 3 - Duplicate enrollment: "
-        << addEnrollmentRecord(101, 5) << endl;
-
-    cout << "Test 4 - Search existing enrollment: "
-        << isEnrolled(101, 5) << endl;
-
-    cout << "Test 5 - Search missing enrollment: "
-        << isEnrolled(999, 5) << endl;
-
-    displayEnrollments();
-
-    cout << "Test 6 - Remove enrollment: "
-        << removeEnrollmentRecord(101, 5) << endl;
-
-    cout << "Test 7 - Remove missing enrollment: "
-        << removeEnrollmentRecord(999, 5) << endl;
-
-    displayEnrollments();
-}
-
-static int countLearnerEnrollments(int learnerID) {
-    int count = 0;
-
-    for (int i = 0; i < enrollmentCount; i++) {
-        if (enrollments[i].learnerID == learnerID) {
-            count++;
-        }
-    }
-
-    return count;
+    enrollments.display();
 }
 bool hasActiveEnrollments(int learnerID) {
-    return countLearnerEnrollments(learnerID) > 0;
+    return enrollments.hasLearner(learnerID);
 }
-
 bool hasClassEnrollments(int classID) {
-    for (int i = 0; i < enrollmentCount; i++) {
-        if (enrollments[i].classID == classID) {
-            return true;
-        }
-    }
-
-    return false;
-}
-
-static int countClassEnrollments(int classID) {
-    int count = 0;
-
-    for (int i = 0; i < enrollmentCount; i++) {
-        if (enrollments[i].classID == classID) {
-            count++;
-        }
-    }
-
-    return count;
+    return enrollments.hasClass(classID);
 }
