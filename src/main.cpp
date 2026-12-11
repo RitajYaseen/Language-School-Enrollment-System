@@ -1,75 +1,85 @@
 #include <iostream>
-#include <sstream>
-#include <cstddef>
+#include <string>
 #include <cstdlib>
-#include "SystemData.h"
-#include "enrollment.h"
-#include "sorting.h"
 using namespace std;
 
-LearnerBST learners;
-ClassList classes;
-EnrollmentList enrollments;
-ActionStack history;
+#include "stack.h"
+#include "queue.h"
+#include "bst.h"
+#include "linkedlist.h"
+#include "sorting.h"
+#include "enrollment.h"
+
 
 string readText(string message) {
     string text;
     while (true) {
         cout << message;
         if (!getline(cin, text))
-            exit(0);
+            exit(0);        
         if (text.find_first_not_of(" \t\r") != string::npos)
             return text;
-        cout << "this field cant be empty" << endl;
+        cout << "this field cannot be empty" << endl;
     }
 }
 
 int readNumber(string message, int minValue, int maxValue) {
     while (true) {
-        stringstream input(readText(message));
-        int number;
-        char extra;
-        if (input >> number && !(input >> extra) &&
-            number >= minValue && number <= maxValue)
+        string text = readText(message);
+        int number = 0;
+        bool ok = (text.length() <= 9);     
+        for (int i = 0; ok && i < (int)text.length(); i++) {
+            if (text[i] < '0' || text[i] > '9')
+                ok = false;
+            else
+                number = number * 10 + (text[i] - '0');
+        }
+        if (ok && number >= minValue && number <= maxValue)
             return number;
-        cout << "enter a number from " << minValue << " to " << maxValue << "." << endl;
+        cout << "enter a number from " << minValue << " to " << maxValue << endl;
     }
 }
+
 int readID(string message) {
     return readNumber(message, 1, 999999999);
 }
 
 string readPhone() {
     while (true) {
-        string phone = readText("phone : ");
-        if (phone.length() >= 8 && phone.length() <= 15 &&
-            phone.find_first_not_of("0123456789") == string::npos)
+        string phone = readText("phone: ");
+        bool ok = (phone.length() == 11);
+        for (int i = 0; i < (int)phone.length(); i++) {
+            if (phone[i] < '0' || phone[i] > '9')
+                ok = false;
+        }
+        if (ok)
             return phone;
-        cout << "phone must be 8 to 15 digits" << endl;
+        cout << "phone must be 11 digits" << endl;
     }
 }
-void clearHistory() {
-    Action temp;
-    while (history.pop(temp)) {
-    }
-}
+
+
 void addLearner() {
-    Learner l;
-    l.id = readID("Learner ID: ");
-    if (learners.search(l.id) != NULL) {
+    if (learnerCount == maxLearners) {
+        cout << "learner list is full (" << maxLearners << " learners)" << endl;
+        return;
+    }
+    int id = readID("learner id : ");
+    if (searchLearner(root, id) != nullptr) {
         cout << "this id already exists" << endl;
         return;
     }
-    l.name = readText("name: ");
-    l.age = readNumber("age : ", 4, 100);
-    l.phone = readPhone();
-    learners.insert(l);
+    string name = readText("name: ");
+    int age = readNumber("age: ", 4, 100);
+    string phone = readPhone();
+    root = insertLearner(root, id, name, age, phone);
+    learnerCount++;
     cout << "learner added" << endl;
 }
 
-void deleteLearner() {
+void removeLearner() {
     int id = readID("learner id : ");
-    if (learners.search(id) == NULL) {
+    if (searchLearner(root, id) == nullptr) {
         cout << "learner not found" << endl;
         return;
     }
@@ -77,101 +87,133 @@ void deleteLearner() {
         cout << "cancel the learner's enrollments first" << endl;
         return;
     }
-    classes.removeFromAllWaitingLists(id);
-    learners.remove(id);
-    clearHistory();
-    cout << "learner deleted, undo history cleared" << endl;
+    removeFromAllQueues(id);
+    root = deleteLearner(root, id);
+    learnerCount--;
+    clearStack();       
+    cout << "learner deleted, Undo history cleared" << endl;
 }
-void searchLearner() {
-    Learner* l = learners.search(readID("learner id:: "));
-    if (l == NULL)
+
+void findLearner() {
+    Node* p = searchLearner(root, readID("learner id: "));
+    if (p == nullptr)
         cout << "learner not found" << endl;
     else
-        cout << "name : " << l->name << " | age : " << l->age << " | phone: " << l->phone << endl;
+        cout << "name : " << p->name << " | age: " << p->age << " | phone: " << p->phone << endl;
 }
+
 void updateLearner() {
-    int id = readID("learner id : ");
-    if (learners.search(id) == NULL) {
+    Node* p = searchLearner(root, readID("learner id: "));
+    if (p == nullptr) {
         cout << "learner not found" << endl;
         return;
     }
-    string name = readText("new name : ");
-    int age = readNumber("new age : ", 4, 100);
+    string name = readText("new name: ");
+    int age = readNumber("new age: ", 4, 100);
     string phone = readPhone();
-    learners.update(id, name, age, phone);
-    cout << "learner updated " << endl;
+    p->name = name;
+    p->age = age;
+    p->phone = phone;
+    cout << "learner updated" << endl;
 }
+
+void showInorder() {
+    if (root == nullptr) {
+        cout << "no learners yet" << endl;
+        return;
+    }
+    inorder(root);
+    cout << "total learners : " << learnerCount << endl;
+}
+
+void showPreorder() {
+    if (root == nullptr) {
+        cout << "no learners yet" << endl;
+        return;
+    }
+    preorder(root);
+    cout << "total learners : " << learnerCount << endl;
+}
+
 void learnerMenu() {
     int choice;
     do {
-        cout << "\n---learners ---\n"
+        cout << "\n--- Learners ---\n"
             << "1. Add\n2. Delete\n3. Search\n4. Update\n"
-            << "5. Display by ID \n6. Display tree \n"
+            << "5. Display by ID \n6. Display tree (preorder)\n"
             << "7. Display by name \n0. Back\n";
         choice = readNumber("Choice: ", 0, 7);
         switch (choice) {
         case 1: addLearner(); break;
-        case 2: deleteLearner(); break;
-        case 3: searchLearner(); break;
+        case 2: removeLearner(); break;
+        case 3: findLearner(); break;
         case 4: updateLearner(); break;
-        case 5: learners.displayInorder(); break;
-        case 6: learners.displayPreorder(); break;
-        case 7: displayLearnersByName(learners); break;
+        case 5: showInorder(); break;
+        case 6: showPreorder(); break;
+        case 7: displaySortedByName(); break;
         }
     } while (choice != 0);
 }
+
+
 void addClass() {
-    LanguageClass c;
-    c.classID = readID("class id: ");
-    if (classes.search(c.classID) != NULL) {
+    int id = readID("class id : ");
+    if (searchClass(id) != nullptr) {
         cout << "this id already exists" << endl;
         return;
     }
-    c.language = readText("language : ");
-    c.level = readText("level: ");
-    c.instructor = readText("instructor: ");
-    c.capacity = readNumber("capacity : ", 1, 100);
-    c.enrolledCount = 0;
-    classes.insert(c);
+    string language = readText("language : ");
+    string level = readText("level : ");
+    string instructor = readText("instructor : ");
+    int capacity = readNumber("capacity : ", 1, 100);
+    insertClass(id, language, level, instructor, capacity);
     cout << "class added" << endl;
 }
-void deleteClass() {
+
+void removeClass() {
     int id = readID("class id : ");
-    if (classes.search(id) == NULL) {
+    LanguageClass* c = searchClass(id);
+    if (c == nullptr) {
         cout << "class not found" << endl;
         return;
     }
-    if (hasClassEnrollments(id) || !classes.getWaitingList(id)->isEmpty()) {
+    if (hasClassEnrollments(id) || !isQueueEmpty(c->waiting)) {
         cout << "the class still has enrolled or waiting learners" << endl;
         return;
     }
-    classes.remove(id);
-    clearHistory();
-    cout << "class deleted, undo history cleared" << endl;
+    deleteClass(id);
+    clearStack();
+    cout << "class deleted so Undo history cleared" << endl;
 }
-void searchClass() {
-    LanguageClass* c = classes.search(readID("class id: "));
-    if (c == NULL)
-        cout << "class isnt found" << endl;
+
+void findClass() {
+    LanguageClass* c = searchClass(readID("class id : "));
+    if (c == nullptr)
+        cout << "class not found" << endl;
     else
-        cout << c->language << " | " << c->level << " | instructor : " << c->instructor
-        << " | seats : " << c->enrolledCount << "/" << c->capacity << endl;
+        cout << c->language << " | " << c->level << " | instructor: " << c->instructor
+        << " | seats: " << c->enrolled << "/" << c->capacity << endl;
 }
+
 void updateClass() {
-    int id = readID("class id:");
-    LanguageClass* c = classes.search(id);
-    if (c == NULL) {
+    LanguageClass* c = searchClass(readID("class id : "));
+    if (c == nullptr) {
         cout << "class not found" << endl;
         return;
     }
-    string language = readText("Nnew language : ");
-    string level = readText("new level : ");
-    string instructor = readText("new instructor : ");
+    string language = readText("new language: ");
+    string level = readText("new level: ");
+    string instructor = readText("nrw instructor: ");
     int capacity = readNumber("new capacity : ", 1, 100);
-    if (classes.update(id, language, level, instructor, capacity))
-        cout << "class updated" << endl;
-    else
+    if (capacity < c->enrolled) {
         cout << "capacity cannot be less than the enrolled learners" << endl;
+        return;
+    }
+    c->language = language;
+    c->level = level;
+    c->instructor = instructor;
+    c->capacity = capacity;
+    cout << "class updated" << endl;
 }
 
 void classMenu() {
@@ -179,58 +221,67 @@ void classMenu() {
     do {
         cout << "\n--- classes ---\n"
             << "1. Add\n2. Delete\n3. Search\n4. Update\n5. Display\n0. Back\n";
-        choice = readNumber("choice: ", 0, 5);
+        choice = readNumber("Choice: ", 0, 5);
         switch (choice) {
         case 1: addClass(); break;
-        case 2: deleteClass(); break;
-        case 3: searchClass(); break;
+        case 2: removeClass(); break;
+        case 3: findClass(); break;
         case 4: updateClass(); break;
-        case 5: classes.display(); break;
+        case 5: displayClasses(); break;
         }
     } while (choice != 0);
 }
+
+
 void enrollmentMenu() {
     int choice;
     do {
-        cout << "\n--- enrollment ---\n"
-            << "1. Enroll learner\n2. Cancel enrollment / leave waiting list\n"
-            << "3. Transfer learner\n4. Process waiting list\n"
-            << "5. View waiting list\n6. Display enrollments\n0. Back\n";
-        choice = readNumber("choice: ", 0, 6);
+        cout << "\n--- nnrollment ---\n"
+            << "1. enroll learner\n2. cancel enrollment / leave waiting list\n"
+            << "3. transfer learner\n4. process waiting list\n"
+            << "5. view waiting list\n6. display enrollments\n0. back\n";
+        choice = readNumber("Choice: ", 0, 6);
         if (choice >= 1 && choice <= 3) {
-            int learnerID = readID("learner id : ");
+            int learnerID = readID("learner id: ");
             if (choice == 1) {
                 enrollLearner(learnerID, readID("class id: "));
-            } else if (choice == 2) {
-                cancelEnrollment(learnerID, readID("class id : "));
-            } else {
-                int oldID = readID("old class id: ");
+            }
+            else if (choice == 2) {
+                cancelEnrollment(learnerID, readID("class id: "));
+            }
+            else {
+                int oldID = readID("old class id : ");
                 int newID = readID("new class id : ");
                 transferLearner(learnerID, oldID, newID);
             }
-        } else if (choice == 4) {
+        }
+        else if (choice == 4) {
             processWaitingList(readID("class id: "));
-        } else if (choice == 5) {
-            viewWaitingList(readID("class id : "));
+        }
+        else if (choice == 5) {
+            viewWaitingList(readID("class id: "));
         }
         else if (choice == 6) {
             displayEnrollments();
         }
     } while (choice != 0);
 }
+
 void undoMenu() {
-    Action last;
-    if (history.top(last))
-        cout << "Last action: " << last.actionType << " (learner " << last.learnerID
-        << ") | Actions saved: " << history.size() << endl;
+    if (!isStackEmpty()) {
+        Action last = peekStack();
+        cout << "last action: " << last.actionType << " (learner " << last.learnerID
+            << ") | actions saved : " << stackSize() << endl;
+    }
     undoLastAction();
 }
+
 int main() {
     int choice;
     do {
-        cout << "\n===== language School enrollment =====\n"
-            << "1. Learners\n2. Classes\n3. Enrollment\n4. Undo last enrollment action\n0. Exit\n";
-        choice = readNumber("choice: ", 0, 4);
+        cout << "\n===== language school enrollment =====\n"
+            << "1. learners\n2. classes\n3. enrollment\n4. undo last enrollment action\n0. exit\n";
+        choice = readNumber("Choice: ", 0, 4);
         switch (choice) {
         case 1: learnerMenu(); break;
         case 2: classMenu(); break;
@@ -238,6 +289,11 @@ int main() {
         case 4: undoMenu(); break;
         }
     } while (choice != 0);
+
+    deleteTree(root);
+    root = nullptr;
+    deleteClassList();
+    deleteEnrollmentList();
     cout << "goodbyeee" << endl;
     return 0;
 }
