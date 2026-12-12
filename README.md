@@ -19,7 +19,6 @@
 | Mahmoud Ahmed Haggag | 200067626 | Sorting (`sorting.h`) & test cases |
 | Ritaj Ayman Hafez | 200069067 | Menus (`main.cpp`) & enrollment workflow (`enrollment.h`) |
 
-**Registered practical section:** [crn : 7200]
 ---
 
 ## 1. About the Project
@@ -48,7 +47,7 @@ A console, menu-driven application for a language school. The school manages lea
 Language-School-Enrollment-System/
 ├── README.md
 ├── CMakeLists.txt
-├── TEST_CASES.md                      # Summary & table of all 86 test cases
+├── TEST_CASES.md                      # Summary & table of all 30 test cases
 ├── CS212_LanguageSchool_Report.pdf    # Full project documentation
 ├── include/
 │   ├── stack.h                        # Stack (undo history)
@@ -59,8 +58,7 @@ Language-School-Enrollment-System/
 │   └── enrollment.h                   # Enroll, cancel, transfer, waiting list, undo
 ├── src/
 │   └── main.cpp                       # Menus and input validation
-├── screenshots/                       # Labeled execution screenshots
-└── test cases/                        # Raw test inputs and outputs
+└── screenshots/                       # Labeled execution screenshots
 ```
 
 ---
@@ -206,7 +204,7 @@ Other handled cases: duplicate IDs, missing learner/class, empty structures, ful
 
 ## 11. Testing & Screenshots
 
-All **86 test cases** (normal, empty structure, boundary, invalid data, integration, and algorithm cases) passed. See [`TEST_CASES.md`](TEST_CASES.md) for the complete table and the `screenshots/` folder for all captured outputs.
+All **30 test cases** (normal operation, empty structure, boundary, invalid data, integration, and algorithm cases) passed. See [`TEST_CASES.md`](TEST_CASES.md) for the complete table and the `screenshots/` folder for all captured outputs.
 
 ### Main Menu
 ![Main Menu](screenshots/01_main_menu.png)
@@ -224,10 +222,10 @@ All **86 test cases** (normal, empty structure, boundary, invalid data, integrat
 
 ## 12. Known Limitations
 
-* Data is stored in memory only and is lost when the program exits
-* The BST is not self-balancing, so inserting IDs in sorted order degrades search to $O(n)$
-* Bubble Sort is $O(n^2)$; suitable for a school-sized list, but slow for very large datasets
-* Stack and queues use fixed-size arrays (10 undo actions, 10 waiting learners per class, 100 learners max)
-* Undo covers enrollment actions only, and history is cleared when a learner or class is deleted
-* Undoing "leave waiting list" places the learner at the end of the queue rather than their original position
-* Sorting by name is case-sensitive (uppercase letters sort before lowercase)
+* Data is stored in memory only and is lost when the program exits.
+* The BST is not self-balancing, so inserting IDs in sorted order degrades search to $O(n)$.
+* Bubble Sort is $O(n^2)$; suitable for a school-sized list, but slow for very large datasets.
+* Stack and queues use fixed-size arrays (10 undo actions, 10 waiting learners per class, 100 learners max).
+* Undo covers enrollment actions only, and history is cleared when a learner or class is deleted.
+* Undoing "leave waiting list" places the learner at the end of the queue rather than their original position.
+* Sorting by name is case-sensitive (uppercase letters sort before lowercase).
