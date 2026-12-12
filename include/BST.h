@@ -1,7 +1,8 @@
-#pragma once
+#pragma once 
 #include <iostream>
 #include <string>
 using namespace std;
+
 
 struct Node {
     int id = 0;
@@ -10,6 +11,8 @@ struct Node {
     string phone;
     Node* left = nullptr;
     Node* right = nullptr;
+    
+    
 };
 
 Node* root = nullptr;
@@ -25,6 +28,7 @@ Node* createNode(int id, string name, int age, string phone) {
     newNode->left = nullptr;
     newNode->right = nullptr;
     return newNode;
+    
 }
 
 Node* insertLearner(Node* r, int id, string name, int age, string phone) {
@@ -63,6 +67,7 @@ Node* deleteLearner(Node* r, int id) {
             Node* temp = r->right;
             delete r;
             return temp;
+
         }
         if (r->right == nullptr) {
             Node* temp = r->left;
