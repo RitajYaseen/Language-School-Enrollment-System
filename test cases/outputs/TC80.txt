@@ -1,0 +1,151 @@
+
+===== language school enrollment =====
+1. learners
+2. classes
+3. enrollment
+4. undo last enrollment action
+0. exit
+Choice: 
+--- Learners ---
+1. Add
+2. Delete
+3. Search
+4. Update
+5. Display by ID 
+6. Display tree (preorder)
+7. Display by name 
+0. Back
+Choice: learner id : name: age: phone: learner added
+
+--- Learners ---
+1. Add
+2. Delete
+3. Search
+4. Update
+5. Display by ID 
+6. Display tree (preorder)
+7. Display by name 
+0. Back
+Choice: 
+===== language school enrollment =====
+1. learners
+2. classes
+3. enrollment
+4. undo last enrollment action
+0. exit
+Choice: 
+--- Learners ---
+1. Add
+2. Delete
+3. Search
+4. Update
+5. Display by ID 
+6. Display tree (preorder)
+7. Display by name 
+0. Back
+Choice: learner id : name: age: phone: learner added
+
+--- Learners ---
+1. Add
+2. Delete
+3. Search
+4. Update
+5. Display by ID 
+6. Display tree (preorder)
+7. Display by name 
+0. Back
+Choice: 
+===== language school enrollment =====
+1. learners
+2. classes
+3. enrollment
+4. undo last enrollment action
+0. exit
+Choice: 
+--- Learners ---
+1. Add
+2. Delete
+3. Search
+4. Update
+5. Display by ID 
+6. Display tree (preorder)
+7. Display by name 
+0. Back
+Choice: learner id : name: age: phone: learner added
+
+--- Learners ---
+1. Add
+2. Delete
+3. Search
+4. Update
+5. Display by ID 
+6. Display tree (preorder)
+7. Display by name 
+0. Back
+Choice: 
+===== language school enrollment =====
+1. learners
+2. classes
+3. enrollment
+4. undo last enrollment action
+0. exit
+Choice: 
+--- Learners ---
+1. Add
+2. Delete
+3. Search
+4. Update
+5. Display by ID 
+6. Display tree (preorder)
+7. Display by name 
+0. Back
+Choice: learner id : name: age: phone: learner added
+
+--- Learners ---
+1. Add
+2. Delete
+3. Search
+4. Update
+5. Display by ID 
+6. Display tree (preorder)
+7. Display by name 
+0. Back
+Choice: 
+===== language school enrollment =====
+1. learners
+2. classes
+3. enrollment
+4. undo last enrollment action
+0. exit
+Choice: 
+--- Learners ---
+1. Add
+2. Delete
+3. Search
+4. Update
+5. Display by ID 
+6. Display tree (preorder)
+7. Display by name 
+0. Back
+Choice: Ali | id : 20 | age: 20 | phone: 01012345678
+Mona | id : 40 | age: 20 | phone: 01012345678
+Omar | id : 10 | age: 20 | phone: 01012345678
+Sara | id : 30 | age: 20 | phone: 01012345678
+
+--- Learners ---
+1. Add
+2. Delete
+3. Search
+4. Update
+5. Display by ID 
+6. Display tree (preorder)
+7. Display by name 
+0. Back
+Choice: 
+===== language school enrollment =====
+1. learners
+2. classes
+3. enrollment
+4. undo last enrollment action
+0. exit
+Choice: goodbyeee

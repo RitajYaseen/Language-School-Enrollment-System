@@ -1,0 +1,36 @@
+
+===== language school enrollment =====
+1. learners
+2. classes
+3. enrollment
+4. undo last enrollment action
+0. exit
+Choice: 
+--- Learners ---
+1. Add
+2. Delete
+3. Search
+4. Update
+5. Display by ID 
+6. Display tree (preorder)
+7. Display by name 
+0. Back
+Choice: learner id : learner not found
+
+--- Learners ---
+1. Add
+2. Delete
+3. Search
+4. Update
+5. Display by ID 
+6. Display tree (preorder)
+7. Display by name 
+0. Back
+Choice: 
+===== language school enrollment =====
+1. learners
+2. classes
+3. enrollment
+4. undo last enrollment action
+0. exit
+Choice: goodbyeee

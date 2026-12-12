@@ -1,0 +1,164 @@
+
+===== language school enrollment =====
+1. learners
+2. classes
+3. enrollment
+4. undo last enrollment action
+0. exit
+Choice: 
+--- Learners ---
+1. Add
+2. Delete
+3. Search
+4. Update
+5. Display by ID 
+6. Display tree (preorder)
+7. Display by name 
+0. Back
+Choice: learner id : name: age: phone: learner added
+
+--- Learners ---
+1. Add
+2. Delete
+3. Search
+4. Update
+5. Display by ID 
+6. Display tree (preorder)
+7. Display by name 
+0. Back
+Choice: 
+===== language school enrollment =====
+1. learners
+2. classes
+3. enrollment
+4. undo last enrollment action
+0. exit
+Choice: 
+--- Learners ---
+1. Add
+2. Delete
+3. Search
+4. Update
+5. Display by ID 
+6. Display tree (preorder)
+7. Display by name 
+0. Back
+Choice: learner id : name: age: phone: learner added
+
+--- Learners ---
+1. Add
+2. Delete
+3. Search
+4. Update
+5. Display by ID 
+6. Display tree (preorder)
+7. Display by name 
+0. Back
+Choice: 
+===== language school enrollment =====
+1. learners
+2. classes
+3. enrollment
+4. undo last enrollment action
+0. exit
+Choice: 
+--- classes ---
+1. Add
+2. Delete
+3. Search
+4. Update
+5. Display
+0. Back
+Choice: class id : language : level : instructor : capacity : class added
+
+--- classes ---
+1. Add
+2. Delete
+3. Search
+4. Update
+5. Display
+0. Back
+Choice: 
+===== language school enrollment =====
+1. learners
+2. classes
+3. enrollment
+4. undo last enrollment action
+0. exit
+Choice: 
+--- nnrollment ---
+1. enroll learner
+2. cancel enrollment / leave waiting list
+3. transfer learner
+4. process waiting list
+5. view waiting list
+6. display enrollments
+0. back
+Choice: learner id: class id: enrolled successfully
+
+--- nnrollment ---
+1. enroll learner
+2. cancel enrollment / leave waiting list
+3. transfer learner
+4. process waiting list
+5. view waiting list
+6. display enrollments
+0. back
+Choice: 
+===== language school enrollment =====
+1. learners
+2. classes
+3. enrollment
+4. undo last enrollment action
+0. exit
+Choice: 
+--- nnrollment ---
+1. enroll learner
+2. cancel enrollment / leave waiting list
+3. transfer learner
+4. process waiting list
+5. view waiting list
+6. display enrollments
+0. back
+Choice: learner id: class id: enrolled successfully
+
+--- nnrollment ---
+1. enroll learner
+2. cancel enrollment / leave waiting list
+3. transfer learner
+4. process waiting list
+5. view waiting list
+6. display enrollments
+0. back
+Choice: 
+===== language school enrollment =====
+1. learners
+2. classes
+3. enrollment
+4. undo last enrollment action
+0. exit
+Choice: 
+--- classes ---
+1. Add
+2. Delete
+3. Search
+4. Update
+5. Display
+0. Back
+Choice: class id : new language: new level: nrw instructor: new capacity : capacity cannot be less than the enrolled learners
+
+--- classes ---
+1. Add
+2. Delete
+3. Search
+4. Update
+5. Display
+0. Back
+Choice: 
+===== language school enrollment =====
+1. learners
+2. classes
+3. enrollment
+4. undo last enrollment action
+0. exit
+Choice: goodbyeee

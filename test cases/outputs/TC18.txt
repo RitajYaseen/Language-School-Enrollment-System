@@ -1,0 +1,16 @@
+
+===== language school enrollment =====
+1. learners
+2. classes
+3. enrollment
+4. undo last enrollment action
+0. exit
+Choice: nothing to undo
+
+===== language school enrollment =====
+1. learners
+2. classes
+3. enrollment
+4. undo last enrollment action
+0. exit
+Choice: goodbyeee
