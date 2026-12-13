@@ -47,8 +47,8 @@ A console, menu-driven application for a language school. The school manages lea
 Language-School-Enrollment-System/
 ├── README.md
 ├── CMakeLists.txt
-├── TEST_CASES.md                      # Summary & table of all 30 test cases
-├── CS212_LanguageSchool_Report.pdf    # Full project documentation
+├── TEST_CASES.md                      # Curated 30 most important test cases (TC01–TC30)
+├── CS212_LanguageSchool_Report.pdf    # Full project report (includes all 86 test cases)
 ├── include/
 │   ├── stack.h                        # Stack (undo history)
 │   ├── queue.h                        # Circular queue (waiting list)
@@ -204,7 +204,11 @@ Other handled cases: duplicate IDs, missing learner/class, empty structures, ful
 
 ## 11. Testing & Screenshots
 
-All **30 test cases** (normal operation, empty structure, boundary, invalid data, integration, and algorithm cases) passed. See [`TEST_CASES.md`](TEST_CASES.md) for the complete table and the `screenshots/` folder for all captured outputs.
+> **Note on Test Cases (86 Full Suite vs. 30 Key Highlights):**
+> * **Full Test Suite (86/86 Passed):** All **86 test cases**—covering normal operations, empty structures, boundary values, invalid data, integration workflows, and algorithm/complexity checks—are documented in full in Section 6 of [`CS212_LanguageSchool_Report.pdf`](CS212_LanguageSchool_Report.pdf).
+> * **GitHub Summary (30 Most Important Test Cases):** For quick review on GitHub, [`TEST_CASES.md`](TEST_CASES.md) highlights the **30 most important test cases** (`TC01`–`TC30`) covering every core feature, validation rule, undo action, and both project-specific scenarios.
+
+All captured execution outputs are available in the `screenshots/` folder.
 
 ### Main Menu
 ![Main Menu](screenshots/01_main_menu.png)
